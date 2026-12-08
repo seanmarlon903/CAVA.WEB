@@ -1,0 +1,166 @@
+.perfume-surface, .catalog-dialog.perfume-surface {
+  --perfume-paper: #fff;
+  --perfume-ink: #242522;
+  --perfume-muted: #625f5b;
+  --perfume-maroon: #780c25;
+  --perfume-sage: #cfe3d6;
+  --perfume-peach: #f6d9c4;
+  --perfume-glass: rgb(255 255 255 / .55);
+  --perfume-edge: rgb(255 255 255 / .75);
+  --perfume-pill: rgb(255 255 255 / .78);
+  --perfume-action: #252522;
+  --perfume-action-ink: #fff;
+  --text: var(--perfume-ink);
+  --muted: var(--perfume-muted);
+  --red: var(--perfume-maroon);
+  background: var(--perfume-paper);
+  color: var(--perfume-ink);
+  color-scheme: light;
+}
+
+.perfume-surface .catalog-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 196px), 264px));
+  justify-content: center;
+  gap: clamp(16px, 2.5vw, 30px);
+  padding: 8px 4px 18px;
+}
+
+@media (min-width: 900px) {
+  .perfume-surface .catalog-grid {
+    grid-template-columns: repeat(4, minmax(0, 236px));
+    gap: clamp(15px, 1.65vw, 24px);
+  }
+}
+
+.perfume-card-slot { position: relative; isolation: isolate; min-width: 0; }
+.perfume-card-slot::before, .perfume-card-slot::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: min(116%, 300px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(56px);
+}
+.perfume-card-slot::before { top: 1%; left: -9%; background: var(--perfume-sage); }
+.perfume-card-slot::after { bottom: 1%; right: -8%; width: min(102%, 260px); background: var(--perfume-peach); }
+
+.product-card.perfume-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px;
+  border: 1px solid var(--perfume-edge);
+  border-radius: 24px;
+  background: var(--perfume-glass);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 8px 30px -12px rgb(0 0 0 / .14), inset 0 1px 0 var(--perfume-edge);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: transform .24s ease;
+}
+.perfume-photo { position: relative; }
+.perfume-card .product-image.perfume-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #e0e4e0;
+  overflow: hidden;
+  cursor: pointer;
+}
+.perfume-card .perfume-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.perfume-card .perfume-image .asset-placeholder { min-height: 100%; }
+.perfume-photo .perfume-badge, .perfume-photo .perfume-price, .perfume-photo .perfume-save {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--perfume-edge);
+  border-radius: 999px;
+  background: var(--perfume-pill);
+  backdrop-filter: blur(12px);
+}
+.perfume-photo .perfume-badge { top: 8px; left: 8px; gap: 5px; padding: 6px 10px; color: var(--perfume-ink); font-size: 11px; font-weight: 500; letter-spacing: normal; text-transform: none; pointer-events: none; }
+.perfume-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--perfume-maroon); }
+.perfume-photo .perfume-price { bottom: 8px; left: 8px; padding: 5px 11px; color: var(--perfume-maroon); font-size: 15px; font-weight: 600; line-height: 1.2; pointer-events: none; }
+.perfume-photo .perfume-save { top: 8px; right: 8px; justify-content: center; width: 32px; height: 32px; padding: 0; color: var(--perfume-maroon); cursor: pointer; }
+.perfume-save[aria-pressed="true"] svg { fill: currentColor; }
+
+.perfume-copy { display: flex; flex-direction: column; flex: 1; padding: 10px 7px 3px; }
+.perfume-brand { color: var(--perfume-muted); font-size: 11px; letter-spacing: .09em; text-transform: uppercase; }
+.perfume-copy h3 { margin: 4px 0 2px; font: 600 17px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.perfume-copy .product-name { border: 0; padding: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.perfume-copy .perfume-subline { margin: 0 0 8px; color: var(--perfume-muted); font-size: 13px; line-height: 1.4; }
+.perfume-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.perfume-footer .perfume-rating { display: flex; align-items: center; gap: 5px; color: var(--perfume-muted); font-size: 12px; line-height: 1.35; }
+.perfume-rating svg { flex-shrink: 0; }
+.perfume-reviews { min-width: 0; min-height: 36px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.perfume-reviews:hover .perfume-rating { color: var(--perfume-maroon); }
+.perfume-open { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--perfume-action); color: var(--perfume-action-ink); cursor: pointer; }
+.perfume-open svg { transition: transform .24s ease; }
+.perfume-card button:focus-visible { outline: 2px solid var(--perfume-maroon); outline-offset: 2px; }
+.perfume-card .perfume-image:focus-visible { outline-offset: -3px; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .perfume-card:hover { transform: translateY(-3px); }
+  .perfume-card:hover .perfume-image img { transform: scale(1.04); }
+  .perfume-open:hover svg { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card.perfume-card:hover, .perfume-card:hover .product-image.perfume-image img { transform: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .perfume-surface:not(.catalog-dialog):not(.review-product) {
+    --perfume-paper: #1c1d1b;
+    --perfume-ink: #f6f1ed;
+    --perfume-muted: #c5bdb6;
+    --perfume-maroon: #ffb0a4;
+    --perfume-sage: #31493b;
+    --perfume-peach: #513726;
+    --perfume-glass: rgb(27 27 25 / .62);
+    --perfume-edge: rgb(255 255 255 / .22);
+    --perfume-pill: rgb(30 29 27 / .76);
+    --perfume-action: #f6f1ed;
+    --perfume-action-ink: #252522;
+    color-scheme: dark;
+  }
+}
+
+/* Compact browsing cards only; the fragrance detail view keeps its own sizing. */
+@media (max-width: 700px) {
+  .catalog-dialog .catalog-scroll { padding-inline: 8px; }
+  .catalog-dialog .catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 6px;
+    padding: 6px 0 10px;
+  }
+  .catalog-grid .product-card.perfume-card { padding: 4px; border-radius: 12px; }
+  .catalog-grid .perfume-card .product-image.perfume-image { aspect-ratio: 4 / 5; border-radius: 8px; }
+  .catalog-grid .perfume-photo .perfume-badge { top: 4px; left: 4px; gap: 3px; padding: 3px 4px; font-size: 9px; line-height: 1.2; }
+  .catalog-grid .perfume-badge::before { width: 3px; height: 3px; }
+  .catalog-grid .perfume-photo .perfume-price { bottom: 4px; left: 3px; padding: 4px; font-size: 11px; }
+  .catalog-grid .perfume-photo .perfume-save { top: auto; bottom: 3px; right: 3px; width: 32px; height: 32px; }
+  .catalog-grid .perfume-save svg { width: 13px; height: 13px; }
+  .catalog-grid .perfume-copy { padding: 4px 2px 0; }
+  .catalog-grid .perfume-brand { font-size: 9px; line-height: 1.35; letter-spacing: .02em; }
+  .catalog-grid .perfume-copy h3 { margin: 3px 0; min-height: 28px; font-size: 12px; line-height: 14px; }
+  .catalog-grid .product-name { width: 100%; }
+  .catalog-grid .perfume-copy .perfume-subline { margin-bottom: 3px; font-size: 10px; line-height: 1.3; }
+  .catalog-grid .perfume-footer { gap: 3px; }
+  .catalog-grid .perfume-footer .perfume-rating { flex-wrap: nowrap; gap: 3px; font-size: 10px; line-height: 1.3; }
+  .catalog-grid .perfume-rating svg { width: 10px; height: 10px; }
+  .catalog-grid .perfume-reviews { min-height: 32px; }
+  .catalog-grid .perfume-open { width: 32px; height: 32px; }
+  .catalog-grid .perfume-open svg { width: 14px; height: 14px; }
+  .catalog-grid button { touch-action: manipulation; }
+  .catalog-grid .perfume-card button:active { transform: scale(.97); }
+  .catalog-dialog .catalog-disclaimer { font-size: 11px; line-height: 1.6; margin-top: 20px; }
+}
+@media (max-width: 359px) {
+  .catalog-dialog .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

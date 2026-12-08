@@ -1,0 +1,47 @@
+button.blob-button {
+  position: relative;
+  isolation: isolate;
+}
+.contact-form button.solid-button.blob-button,
+.review-product-actions button.review-inquire.blob-button,
+button.scent-detail-inquire.blob-button {
+  background: #fff;
+  color: #444;
+  border-color: #e5e1dc;
+  transition: color .45s;
+}
+button.scent-detail-inquire.blob-button { box-shadow: inset 0 0 0 1px #e5e1dc; }
+.contact-form button.solid-button.blob-button:is(:hover, :focus-visible):enabled,
+.review-product-actions button.review-inquire.blob-button:is(:hover, :focus-visible):enabled,
+button.scent-detail-inquire.blob-button:is(:hover, :focus-visible):enabled {
+  background: #fff;
+  color: #fff;
+}
+.blob-effect {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.blob-effect .blob-effect-filter { position: absolute; width: 0; height: 0; }
+.blob-effect-blobs { position: relative; display: block; height: 100%; }
+.blob-effect-blobs > span {
+  position: absolute;
+  top: 2px;
+  width: 25%;
+  height: 100%;
+  border-radius: 100%;
+  background: #000;
+  transform: translate3d(0, 150%, 0) scale(1.4);
+  transition: transform .45s;
+}
+.blob-effect-blobs > span:nth-child(1) { left: 0; }
+.blob-effect-blobs > span:nth-child(2) { left: 30%; transition-delay: .08s; }
+.blob-effect-blobs > span:nth-child(3) { left: 60%; transition-delay: .16s; }
+.blob-effect-blobs > span:nth-child(4) { left: 90%; transition-delay: .24s; }
+button.blob-button:is(:hover, :focus-visible):enabled .blob-effect-blobs > span { transform: translateZ(0) scale(1.4); }
+@media (prefers-reduced-motion: reduce) {
+  .blob-effect-blobs > span { transition: none; }
+}

@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+img
+artifacts
+test-results
+playwright-report
+tests
+server-tests
+playwright.config.ts
+*.local
+.env
+.env.*
+*.env

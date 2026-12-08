@@ -1,0 +1,69 @@
+.catalog-extra-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 8px 0 4px; }
+.best-seller-filter { min-height: 36px; padding: 5px 9px; border: 0; border-radius: 999px; background: transparent; font-size: .875rem; }
+.best-seller-filter span { margin-left: 4px; }
+.best-seller-filter:hover { background: #f6eeeb; }
+.best-seller-filter[aria-pressed="true"] { background: #f1e3df; color: var(--red); }
+.best-seller-badge { position: absolute; top: 10px; left: 10px; padding: 5px 8px; background: var(--red); color: white; text-transform: uppercase; letter-spacing: .07em; font-size: .6875rem; pointer-events: none; }
+.product-name { padding: 0; border: 0; background: none; text-align: left; font: inherit; }
+.product-name:hover { text-decoration: underline; text-underline-offset: 4px; }
+.catalog-dialog .product-copy > .product-price { color: var(--red); font-size: 1.25rem; margin: 10px 0; }
+.review-rating { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; color: #635b51; font-size: .875rem; }
+.rating-stars { display: inline-flex; gap: 3px; flex-shrink: 0; color: #8c6333; }
+.product-actions { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; }
+.product-actions .text-link { opacity: 1; }
+.detail-heading { flex-shrink: 0; padding-right: 14px; }
+.detail-heading .eyebrow { margin-bottom: 6px; }
+.detail-heading .detail-price { color: var(--red); font-size: 1.5rem; margin: 8px 0 0; line-height: 1.2; }
+.detail-heading .detail-concentration { font-size: .875rem; margin: 6px 0 0; }
+.detail-best-seller { display: inline-block; color: var(--red); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 6px; }
+.fragrance-dialog .detail-copy { justify-content: flex-start; }
+.fragrance-dialog .detail-content { grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+.detail-copy > .review-rating { flex-shrink: 0; }
+.detail-tabs { display: flex; flex-shrink: 0; gap: 18px; border-bottom: 1px solid #ddd5c9; }
+.detail-tabs button { border: 0; border-bottom: 2px solid transparent; background: none; padding: 8px 0; font-size: .875rem; }
+.detail-tabs button[aria-pressed="true"] { color: var(--red); border-bottom-color: var(--red); }
+.detail-scroll { min-height: 0; flex: 1; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 0 7px 8px 0; }
+.detail-scroll > p { font-size: .875rem; line-height: 1.6; }
+.detail-inquiry { margin-top: auto; }
+.fragrance-reviews h3 { font: 25px var(--serif); margin: 0 0 10px; }
+.fragrance-reviews h4 { font: 23px var(--serif); margin: 0 0 15px; }
+.fragrance-reviews p { font-size: .875rem; line-height: 1.6; }
+.review-list { padding-top: 16px; }
+.review-entry { border-bottom: 1px solid #ddd5c9; padding: 12px 0; overflow-wrap: anywhere; }
+.review-entry > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.review-entry time { font-size: .75rem; color: #635b51; }
+.review-author { display: block; margin-top: 6px; }
+.review-entry p { margin: 5px 0 0; white-space: pre-wrap; }
+.review-form { margin-top: 22px; border-top: 1px solid #ddd5c9; padding-top: 20px; }
+.review-form fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+.review-form legend { font-size: .875rem; }
+.rating-input { display: flex; gap: 2px; color: #8c6333; }
+.star-choice { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.star-choice input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.star-choice:focus-within { outline: 2px solid var(--gold); outline-offset: 1px; }
+.review-form > label { display: block; font-size: .875rem; margin-top: 12px; }
+.review-comment { display: grid; margin-top: 5px; }
+.review-comment > * { grid-area: 1 / 1; min-width: 0; min-height: 85px; width: 100%; padding: 10px; border: 1px solid #cbbfaa; border-radius: 4px; font: inherit; font-size: 16px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.review-comment > span { visibility: hidden; }
+.review-comment > textarea { resize: none; background: #fffdf9; }
+.review-form .solid-button { border-radius: 999px; }
+.review-form .review-privacy { color: #635b51; font-size: .75rem; margin: 10px 0; }
+.review-status { margin: 12px 0 0; }
+.review-status[role="alert"] { color: var(--red); }
+.review-form button:disabled { opacity: .6; cursor: wait; }
+.star-choice svg { pointer-events: none; }
+@media (max-width: 700px) {
+  .fragrance-dialog .detail-content { grid-template-rows: minmax(100px, .65fr) minmax(0, 1.5fr); }
+  .fragrance-dialog .detail-copy { padding-top: 10px; gap: 7px; }
+  .detail-heading .detail-price { font-size: 1.25rem; margin-top: 4px; }
+  .detail-heading .detail-concentration { margin-top: 4px; }
+  .detail-tabs { gap: 16px; }
+  .catalog-dialog .product-copy h3 { font-size: 21px; }
+  .best-seller-badge { top: 7px; left: 7px; font-size: .625rem; }
+  .product-actions { gap: 8px; }
+}
+@media (max-height: 500px) and (min-width: 501px) {
+  .fragrance-dialog .detail-content { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: minmax(0, 1fr); }
+  .detail-heading .detail-concentration { display: none; }
+  .detail-heading .detail-price { font-size: 1.25rem; margin-top: 3px; }
+}

@@ -1,0 +1,43 @@
+.about-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #171717;
+  color: #fff;
+}
+
+.about-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #000c, #0007 48%, #0002);
+  pointer-events: none;
+}
+
+.about-section .about-inner {
+  display: flex;
+  align-items: center;
+  min-height: clamp(540px, 48vw, 740px);
+  padding-block: clamp(64px, 7vw, 100px);
+}
+
+.about-section .about-copy { min-width: 0; max-width: 440px; }
+.about-section .about-copy .eyebrow { color: #e5cfaf; }
+.about-section .about-copy p { color: #f5f2ed; font-size: 1rem; }
+
+.about-background-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 700px) {
+  .about-section::after { background: #0009; }
+  .about-section .about-inner { min-height: 600px; padding-block: 64px; }
+}

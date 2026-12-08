@@ -1,0 +1,118 @@
+.fragrance-dialog.review-experience {
+  color-scheme: light;
+  width: min(900px, calc(100vw - 24px));
+  height: min(650px, calc(100dvh - 24px));
+  max-height: calc(100dvh - 24px);
+  border: 1px solid #eee;
+  border-radius: 24px;
+  background: #fff;
+}
+.review-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 256px) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  height: 100%;
+  padding: 42px 16px 16px;
+  background: radial-gradient(ellipse at 19% 23%, #cfe3d6b0, transparent 43%), radial-gradient(ellipse at 78% 87%, #f6d9c499, transparent 43%), #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+.review-layout .review-product { background: transparent; min-width: 0; }
+.review-layout .perfume-card-slot::before, .review-layout .perfume-card-slot::after { content: none; }
+.review-layout .perfume-card { min-height: 0; }
+.review-layout .perfume-image { max-height: min(320px, 48dvh); }
+.review-layout .perfume-rating { color: #625f5b; font-size: 12px; }
+.review-layout .perfume-rating svg { color: #b75700; }
+.review-product-actions { display: grid; gap: 6px; padding: 7px 4px 3px; }
+.review-product-actions button { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 38px; padding: 4px 7px; border: 1px solid #ddd8d3; border-radius: 999px; background: #ffffffaa; font-size: 12px; line-height: 1.15; }
+.review-product-actions .review-inquire { background: #20211f; border-color: #20211f; color: #fff; }
+.review-inquire svg { flex: none; transition: transform .2s ease; }
+.review-inquire:hover svg { transform: translateX(3px); }
+.fragrance-reviews.review-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  border: 1px solid #ffffffbf;
+  border-radius: 24px;
+  padding: 14px 15px 8px;
+  background: rgb(255 255 255 / .58);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 8px 30px -12px #0002, inset 0 1px #fff;
+}
+.review-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, 38%); align-items: center; gap: 12px; }
+.review-score { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; }
+.review-score strong { font-size: clamp(32px, 5vw, 44px); line-height: 1; letter-spacing: -.045em; }
+.review-score p, .review-panel .review-posted { margin: 0; color: #5f5b56; font-size: 12px; line-height: 1.4; }
+.review-panel .rating-stars { color: #ff9500; gap: 2px; }
+.review-panel .rating-stars svg { width: 12px; height: 12px; }
+.review-distribution button { display: grid; width: 100%; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 6px; min-height: 19px; padding: 1px 4px; text-align: left; border: 0; border-radius: 4px; background: transparent; font-size: 11px; }
+.review-distribution button:hover:not(:disabled), .review-distribution [aria-pressed="true"] { background: #fff; }
+.review-distribution button:disabled { cursor: default; }
+.distribution-track { display: block; height: 4px; border-radius: 999px; background: #dfdfda; overflow: hidden; }
+.distribution-track > span { display: block; height: 100%; border-radius: inherit; background: #252522; }
+.review-toolbar { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 5px; margin: 7px 0; }
+.review-sort, .review-write, .review-filter { display: inline-flex; align-items: center; gap: 5px; min-height: 33px; padding: 3px 10px; border-radius: 999px; font-size: 12px; }
+.review-sort { border: 1px solid #dfdfda; background: #ffffffd9; }
+.review-sort select { border: 0; background: none; font: inherit; }
+.review-write { border: 0; background: #0064cc; color: #fff; }
+.review-write:hover { background: #0056af; }
+.review-write:disabled { opacity: .55; cursor: default; }
+.review-filter { border: 0; background: #252522; color: #fff; margin-right: auto; }
+.review-panel .review-scroller { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 2px 4px 14px; mask-image: linear-gradient(#000 calc(100% - 10px), transparent); }
+.review-scroller:focus-visible, .review-layout button:focus-visible, .review-sheet :focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; }
+.review-panel .review-tile { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: start; gap: 9px; padding: 10px; margin-bottom: 7px; border: 1px solid #e4e2de; border-radius: 16px; background: #ffffffba; }
+.review-avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--avatar-color); color: #fff; font-size: 13px; font-weight: 600; }
+.review-tile .review-tile-content { min-width: 0; display: block; }
+.review-tile header { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 13px; }
+.review-tile time { white-space: nowrap; font-size: 11px; }
+.review-tile p { margin: 3px 0; font-size: 13px; line-height: 1.45; }
+.review-helpful { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0; border: 0; background: none; color: #625b53; font-size: 11px; }
+.review-helpful[aria-pressed="true"] { color: #0059b5; }
+.review-empty { text-align: center; padding: 14px 5px; }
+.review-empty p { margin-bottom: 8px; }
+.review-sheet {
+  color-scheme: light;
+  position: fixed;
+  inset: auto 0 0;
+  width: min(100%, 520px);
+  max-height: calc(100dvh - 12px);
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 24px 24px 0 0;
+  background: #fff;
+  color: #242522;
+  overflow: auto;
+  overscroll-behavior: contain;
+  animation: review-sheet-in .25s ease-out;
+}
+.review-sheet::backdrop { background: #23252265; backdrop-filter: blur(5px); }
+.review-sheet-inner { padding: 16px 18px max(18px, env(safe-area-inset-bottom)); }
+.review-sheet header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.review-sheet h2 { margin: 0; font: 600 18px/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+.review-sheet header button { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #f5f4f1; }
+.review-sheet .review-form { border: 0; margin: 8px 0 0; padding: 0; }
+.review-sheet .rating-input { color: #b75700; }
+.review-sheet .review-privacy { margin: 0 0 9px; }
+.review-sheet .review-write { margin-top: 11px; }
+@keyframes review-sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@media (max-width: 719px) {
+  .review-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: 39px 9px 9px; }
+  .review-layout .perfume-card { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 8px; }
+  .review-layout .perfume-card .perfume-image { aspect-ratio: 1; }
+  .review-layout .perfume-price { left: 4px; bottom: 4px; font-size: 12px; padding: 3px 5px; }
+  .review-layout .perfume-badge { left: 3px; top: 3px; font-size: 9px; padding: 3px 4px; gap: 3px; }
+  .review-layout .perfume-save { width: 25px; height: 25px; top: 3px; right: 3px; }
+  .review-layout .perfume-copy { align-self: center; padding: 3px 0; }
+  .review-product-actions { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; padding: 7px 0 0; }
+  .fragrance-reviews.review-panel { max-height: min(calc(100dvh - 210px), 560px); padding: 10px 9px 4px; }
+}
+@media (max-height: 440px) {
+  .review-layout .perfume-image { max-height: 40dvh; }
+  .review-distribution button { min-height: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-inquire:hover svg { transform: none; }
+  .review-sheet { animation: none; }
+}

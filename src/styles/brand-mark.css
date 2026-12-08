@@ -1,0 +1,15 @@
+.logo {
+  display: inline-block;
+  width: 2.5em;
+  flex-shrink: 0;
+}
+
+.logo .brand-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.site-footer .logo .logo-tagline { fill: #cbb899; }

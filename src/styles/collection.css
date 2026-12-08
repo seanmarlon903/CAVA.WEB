@@ -1,0 +1,272 @@
+#fragrance.fragrance-section:has(+ #collection) {
+  padding-bottom: clamp(16px, 2vw, 28px);
+}
+#collection.collection-section {
+  padding-block: clamp(16px, 2.4vw, 34px) clamp(36px, 4.5vw, 62px);
+  background: var(--paper);
+  color: var(--text);
+}
+.collection-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  grid-template-areas: "heading search" "intro cards";
+  align-items: start;
+  gap: 18px clamp(18px, 2.4vw, 36px);
+}
+.collection-heading { grid-area: heading; }
+.collection-heading h2 { margin: 0; font-size: clamp(38px, 4.1vw, 58px); }
+.collection-intro { grid-area: intro; padding-top: 5px; }
+.collection-subtitle { max-width: 34ch; margin: 0 0 20px; color: #625b53; font-size: .9375rem; text-wrap: pretty; }
+.collection-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid #ddcfca;
+  border-radius: 999px;
+  background: #f7efec;
+  color: var(--red);
+  font-size: .8125rem;
+}
+.collection-explore svg { flex-shrink: 0; transition: transform .25s var(--ease); }
+.collection-explore:hover, .collection-explore:focus-visible { background: #eedfd9; }
+.collection-explore:hover svg, .collection-explore:focus-visible svg { transform: translateX(2px); }
+.collection-explore:focus-visible { outline-color: var(--red); }
+.collection-explore:active { transform: none; }
+.collection-browse { display: contents; }
+.category-carousel { grid-area: cards; min-width: 0; }
+.collection-search {
+  grid-area: search;
+  align-self: end;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  width: min(100%, 254px);
+  margin: 0;
+  border: 1px solid #d4cbc6;
+  border-radius: 999px;
+  background: #fdfbf9;
+}
+.collection-search:focus-within { border-color: var(--red); }
+.collection-search button { display: grid; place-items: center; flex: none; width: 36px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--red); }
+.collection-search button:hover { background: #f4ece8; }
+.collection-search button:focus-visible { outline-offset: -4px; }
+.collection-search input { width: 100%; min-width: 0; min-height: 34px; padding: 0 12px 0 0; border: 0; background: transparent; color: inherit; font-size: .8125rem; }
+.collection-search input::placeholder { color: #746d68; opacity: 1; }
+.collection-search input:focus-visible { outline: none; }
+@media (pointer: coarse) {
+  .collection-explore, .collection-search input { min-height: 44px; }
+  .collection-search button { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collection-explore:hover svg, .collection-explore:focus-visible svg { transform: none; }
+}
+.category-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 5px 0;
+}
+.category-track::-webkit-scrollbar { display: none; }
+.category-slide { flex: 0 0 calc((100% - 40px) / 3); min-width: 0; scroll-snap-align: start; }
+.category-card {
+  display: block;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #e2dad3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #faf8f6;
+  text-align: left;
+  transition: transform .35s var(--ease), border-color .35s, background .35s;
+}
+.category-card:hover, .category-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: #ad827f;
+  background: #f6efec;
+}
+.category-card:focus-visible { outline-offset: -2px; }
+.category-image { aspect-ratio: 1.1; overflow: hidden; border-radius: 7px; background: var(--ivory); }
+.category-image img { height: 100%; object-fit: cover; object-position: 50% 22%; }
+.category-image .asset-placeholder { min-height: 0; }
+.category-1 .asset-placeholder { background: #dfd9d0; }
+.category-2 .asset-placeholder { background: #ede6df; }
+.category-copy { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 7px 5px; }
+.category-copy h3 { font: clamp(19px, 1.85vw, 24px)/1.15 var(--serif); margin: 0 0 2px; }
+.category-copy p { color: #625b53; font-size: .8125rem; margin: 0; }
+.category-open {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f1e3df;
+  color: var(--red);
+  transition: transform .35s, background .35s;
+}
+.category-card:hover .category-open, .category-card:focus-visible .category-open {
+  transform: translateX(2px);
+  background: #ead7d3;
+}
+.carousel-controls { display: none; justify-content: flex-end; align-items: center; gap: 14px; margin-bottom: 10px; }
+.carousel-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #d4cbc6; border-radius: 50%; background: transparent; color: var(--red); }
+.carousel-controls button:hover:not(:disabled) { background: #f4ece8; }
+.carousel-controls button:disabled { opacity: .3; cursor: default; }
+.carousel-controls span { font-size: .75rem; letter-spacing: .12em; color: #625b53; }
+
+.catalog-dialog {
+  width: min(1080px, 94vw);
+  max-width: 94vw;
+  height: min(850px, 90svh);
+  max-height: 90svh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #d9cfc1;
+  background: var(--paper);
+  color: var(--text);
+  overflow: hidden;
+}
+.catalog-dialog::backdrop { background: #1c100b99; }
+.catalog-shell { height: 100%; display: flex; flex-direction: column; }
+.catalog-modal-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 20px; padding: 28px 30px 0; }
+.catalog-modal-header h2 { font-size: 38px; margin: 10px 0 12px; }
+.modal-close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; }
+.modal-close:hover { background: var(--beige); }
+.catalog-dialog .catalog-toolbar { flex-shrink: 0; margin: 0 30px; }
+.catalog-dialog .catalog-search {
+  align-self: center;
+  position: relative;
+  top: -4px;
+  width: clamp(180px, 24vw, 250px);
+  max-width: 100%;
+  min-height: 34px;
+  gap: 8px;
+  padding: 4px 11px;
+  margin: 0;
+  border: 1px solid #d4c9b9;
+  border-radius: 999px;
+  background: #fffdf9;
+  transition: border-color .25s, box-shadow .25s;
+}
+.catalog-dialog .catalog-search:focus-within {
+  border-color: #9a805c;
+  box-shadow: 0 0 0 2px rgba(182, 160, 128, .2);
+}
+.catalog-dialog .catalog-search svg { flex-shrink: 0; color: var(--red); }
+.catalog-dialog .catalog-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.catalog-dialog .catalog-search input:focus-visible { outline: none; }
+.catalog-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 0 30px 26px; }
+.catalog-dialog .catalog-count { margin: 0; font-size: .875rem; overflow-wrap: anywhere; }
+.catalog-dialog .product-image .asset-placeholder { font-size: 0.75rem; }
+.catalog-dialog .catalog-disclaimer { font-size: 0.8125rem; }
+
+/* Preserve the complete bottle and its scent label in every product view. */
+.product-image img { object-fit: contain; }
+.detail-gallery { min-width: 0; align-self: stretch; display: flex; flex-direction: column; }
+.detail-gallery .detail-photo { position: relative; flex: 1; min-height: 0; height: auto; background: #e0e4e0; overflow: hidden; }
+.detail-gallery .detail-photo > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.detail-thumbnails { display: flex; gap: 12px; padding: 16px; }
+.detail-thumbnails button { width: 72px; height: 72px; padding: 3px; border: 2px solid transparent; background: white; }
+.detail-thumbnails button[aria-pressed="true"] { border-color: var(--text); }
+.detail-thumbnails img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Shared viewport-sized frame: scent names and extra photos never resize it. */
+.fragrance-dialog {
+  width: min(900px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  height: min(640px, calc(100dvh - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+}
+.fragrance-dialog .detail-content { height: 100%; min-height: 0; }
+.fragrance-dialog .detail-gallery { position: relative; min-height: 0; }
+.fragrance-dialog .detail-photo { min-height: 0; }
+.fragrance-dialog .detail-thumbnails { position: absolute; bottom: 8px; left: 8px; padding: 4px; gap: 6px; background: #ffffffc9; border-radius: 8px; }
+.fragrance-dialog .detail-thumbnails button { width: 44px; height: 44px; }
+.fragrance-dialog .detail-copy { min-width: 0; min-height: 0; padding: 32px 24px 20px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.fragrance-dialog .detail-copy h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; overflow-wrap: anywhere; }
+.fragrance-dialog .detail-copy > p { margin: 0; line-height: 1.4; }
+.fragrance-dialog .detail-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin: 0; }
+.fragrance-dialog .detail-specs > div { display: block; padding: 6px 0; }
+.fragrance-dialog .detail-specs dd { margin-top: 3px; overflow-wrap: anywhere; }
+.fragrance-dialog .detail-copy .outline-button { flex-shrink: 0; min-height: 44px; padding: 9px 12px; }
+.fragrance-dialog .detail-close { width: 44px; height: 44px; display: grid; place-items: center; top: 6px; right: 6px; border-radius: 50%; }
+.catalog-modal-header { flex-shrink: 0; }
+.modal-close { flex-shrink: 0; }
+.catalog-dialog .catalog-grid { align-items: stretch; }
+.catalog-grid > div { min-width: 0; }
+
+@media (max-width: 700px) {
+  .fragrance-dialog { height: min(760px, calc(100dvh - 24px)); }
+  .fragrance-dialog .detail-content { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(100px, 1fr) auto; }
+  .fragrance-dialog .detail-gallery .detail-photo { flex: 1; height: auto; aspect-ratio: auto; min-height: 0; }
+  .fragrance-dialog .detail-copy { padding: 14px 18px 16px; gap: 8px; }
+  .fragrance-dialog .detail-copy h2 { font-size: 27px; }
+  .fragrance-dialog .detail-specs > div { padding: 4px 0; }
+  .catalog-dialog { width: calc(100vw - 24px); max-width: calc(100vw - 24px); height: calc(100dvh - 24px); max-height: calc(100dvh - 24px); }
+  .catalog-dialog .catalog-search input { font-size: 16px; }
+  .catalog-dialog .catalog-filters { gap: 8px; }
+  .catalog-dialog .catalog-filters button { font-size: 13px; }
+}
+
+@media (max-height: 650px) {
+  .fragrance-dialog .detail-copy { padding: 16px; gap: 6px; }
+  .fragrance-dialog .detail-copy h2 { font-size: 25px; }
+  .fragrance-dialog .detail-specs > div { padding: 3px 0; }
+}
+
+@media (max-height: 500px) and (min-width: 501px) {
+  .fragrance-dialog .detail-content { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: minmax(0, 1fr); }
+  .fragrance-dialog .detail-copy { padding: 12px 16px; gap: 5px; }
+  .fragrance-dialog .detail-copy h2 { font-size: 23px; }
+  .fragrance-dialog .detail-copy > p { font-size: 12px; }
+  .fragrance-dialog .detail-specs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; font-size: 12px; }
+}
+
+@media (max-width: 1000px) {
+  .category-slide { flex-basis: calc((100% - 20px) / 2); }
+  .carousel-controls { display: flex; }
+}
+@media (max-width: 700px) {
+  .collection-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "intro" "search" "cards";
+    gap: 14px;
+  }
+  .collection-intro { padding-top: 0; }
+  .collection-subtitle { margin-bottom: 16px; }
+  .collection-search { width: 100%; }
+  .collection-search input { font-size: 1rem; }
+  .category-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; overflow: visible; scroll-snap-type: none; }
+  .category-slide { display: flex; }
+  .category-card { height: 100%; padding: 4px; border-radius: 10px; }
+  .category-image { aspect-ratio: 1.1; border-radius: 6px; }
+  .category-copy { position: relative; gap: 3px; padding: 7px 2px 4px; }
+  .category-copy h3 { font-size: 16px; }
+  .category-copy p { font-size: 11px; }
+  .category-open { width: 20px; height: 20px; }
+  .category-open svg { width: 12px; height: 12px; }
+  .carousel-controls { display: none; }
+  .catalog-modal-header { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 20px 18px 0; }
+  .catalog-modal-header h2 { font-size: 31px; margin-bottom: 0; }
+  .catalog-modal-header .modal-close { grid-column: 2; grid-row: 1; }
+  .catalog-dialog .catalog-toolbar { margin-inline: 18px; gap: 5px; }
+  .catalog-dialog .catalog-search { width: 100%; min-height: 36px; margin-bottom: 8px; }
+  .catalog-scroll { padding-inline: 12px; }
+}
+
+@media (max-width: 359px) {
+  .category-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+

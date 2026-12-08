@@ -1,0 +1,77 @@
+.site-header {
+  position: fixed;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: color .35s, height .35s, border-color .35s;
+}
+
+/* Blur a separate layer so the mobile menu remains fixed to the viewport. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(245, 242, 237, .5);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: blur(24px) saturate(135%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(255, 255, 255, .2);
+  opacity: 0;
+  transition: opacity .35s;
+}
+
+.site-header.is-scrolled {
+  background: transparent;
+  border-bottom-color: rgba(182, 160, 128, .22);
+  color: #222;
+}
+
+.site-header.is-scrolled::before { opacity: 1; }
+.site-header.menu-open::before { opacity: 0; }
+
+.site-header > .logo {
+  transform: translateY(5px);
+}
+
+.site-header nav a {
+  font-size: .875rem;
+  font-weight: 400;
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .site-header nav { gap: 18px; }
+  .site-header { padding-inline: 3vw; }
+}
+
+.hero { background-color: #53361f; }
+.hero-content { padding-top: calc(clamp(150px, 15vw, 210px) - 24px); }
+.hero .hero-title { font-size: clamp(70px, 6.65vw, 96px); }
+.hero-title span { display: block; white-space: nowrap; }
+.hero-photo { background-position: center; }
+.hero-shade {
+  background: linear-gradient(90deg, rgba(24, 14, 7, .72), rgba(24, 14, 7, .3) 42%, rgba(24, 14, 7, .04) 75%),
+    linear-gradient(180deg, rgba(24, 14, 7, .3), transparent 22%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header::before { background: rgba(245, 242, 237, .94); }
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .hero-content { padding-top: 121px; }
+}
+
+@media (max-width: 700px) {
+  .site-header { color: var(--text); }
+  .hero { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; }
+  .hero-photo { position: relative; inset: auto; width: 100%; aspect-ratio: 75 / 56; background-size: contain; background-repeat: no-repeat; background-position: center; }
+  .hero-content { width: 100%; max-width: none; padding: 32px 22px 40px; }
+  .hero .hero-title { font-size: clamp(70px, 18vw, 86px); }
+  .hero .eyebrow { font-size: 11px; }
+  .hero-shade { display: none; }
+  .site-header nav a { font-size: 2rem; font-weight: 400; }
+  .hero-shade {
+    background: linear-gradient(90deg, rgba(24, 14, 7, .76), rgba(24, 14, 7, .4)),
+      linear-gradient(180deg, rgba(24, 14, 7, .15), transparent 30%);
+  }
+}
